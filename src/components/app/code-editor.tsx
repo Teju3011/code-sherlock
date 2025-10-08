@@ -29,7 +29,7 @@ export default function CodeEditor({ code, language, onCodeChange, onLanguageCha
       <Card className="flex h-full flex-col border-0 shadow-none rounded-none">
         <CardHeader>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <CardTitle className="text-2xl font-headline">Code Sentinel</CardTitle>
+            <CardTitle className="text-2xl font-headline">Code Sherlock</CardTitle>
             <div className="flex items-center gap-2 w-full sm:w-auto">
               <Label htmlFor="language" className="whitespace-nowrap">Language</Label>
               <Select name="language" value={language} onValueChange={onLanguageChange}>

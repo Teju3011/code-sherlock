@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Code Sentinel',
+  title: 'Code Sherlock',
   description: 'AI-powered static code analysis for vulnerabilities.',
 };
 
