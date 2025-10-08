@@ -164,7 +164,7 @@ export default function AnalysisReport({ state, onApplyFix }: AnalysisReportProp
                 </Button>
                 <Button onClick={() => onApplyFix(codeSuggestions)}>
                   <WandSparkles className="mr-2 h-4 w-4" />
-                  Apply Fix
+                  Apply without Comments
                 </Button>
               </div>
               <ScrollArea className="h-full flex-1">
