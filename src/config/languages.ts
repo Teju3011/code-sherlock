@@ -3,6 +3,7 @@ export const SUPPORTED_LANGUAGES = [
     { value: 'python', label: 'Python' },
     { value: 'java', label: 'Java' },
     { value: 'csharp', label: 'C#' },
+    { value: 'cpp', label: 'C++' },
     { value: 'php', label: 'PHP' },
     { value: 'typescript', label: 'TypeScript' },
     { value: 'go', label: 'Go' },
