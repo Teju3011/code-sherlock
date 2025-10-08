@@ -5,11 +5,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Shield, ShieldCheck, ShieldOff } from 'lucide-react';
+import { Shield, ShieldCheck, ShieldOff, WandSparkles } from 'lucide-react';
 import VulnerabilityCard from './vulnerability-card';
+import { Button } from '../ui/button';
 
 type AnalysisReportProps = {
   state: AnalysisState;
+  onApplyFix: (code: string) => void;
 };
 
 function ReportPlaceholder() {
@@ -21,7 +23,7 @@ function ReportPlaceholder() {
         </div>
         <h3 className="text-2xl font-bold font-headline text-primary">Ready to Scan</h3>
         <p className="mt-2 text-muted-foreground">
-          Enter your code in the editor, select the programming language, and click "Analyze Code" to see the vulnerability report here.
+          Your vulnerability report will appear here as you type your code in the editor.
         </p>
       </div>
     </div>
@@ -79,7 +81,7 @@ function ErrorState() {
     )
 }
 
-export default function AnalysisReport({ state }: AnalysisReportProps) {
+export default function AnalysisReport({ state, onApplyFix }: AnalysisReportProps) {
   if (state.status === 'loading') {
     return <LoadingSkeleton />;
   }
@@ -122,7 +124,13 @@ export default function AnalysisReport({ state }: AnalysisReportProps) {
                 </div>
               </ScrollArea>
             </TabsContent>
-            <TabsContent value="suggestions" className="flex-grow relative mt-4">
+            <TabsContent value="suggestions" className="flex-grow relative mt-4 flex flex-col gap-4">
+              <div className="flex justify-end">
+                <Button onClick={() => onApplyFix(codeSuggestions)}>
+                  <WandSparkles className="mr-2 h-4 w-4" />
+                  Apply Fix
+                </Button>
+              </div>
               <ScrollArea className="h-full">
                 <div className="bg-card rounded-md border p-4">
                   <pre className="font-code text-sm whitespace-pre-wrap">

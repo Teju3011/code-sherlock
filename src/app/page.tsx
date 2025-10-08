@@ -46,6 +46,14 @@ export default function Home() {
   useEffect(() => {
     performAnalysis();
   }, [performAnalysis]);
+  
+  const handleApplyFix = (suggestedCode: string) => {
+    setCode(suggestedCode);
+    toast({
+      title: 'Changes Applied',
+      description: 'The suggested code has been applied to the editor.',
+    });
+  };
 
   return (
     <main className="h-screen max-h-screen overflow-hidden bg-background text-foreground">
@@ -61,7 +69,7 @@ export default function Home() {
         </div>
         <Separator orientation="vertical" className="hidden md:block" />
         <div className="w-full md:w-1/2 h-1/2 md:h-full">
-          <AnalysisReport state={state} />
+          <AnalysisReport state={state} onApplyFix={handleApplyFix} />
         </div>
       </div>
     </main>
