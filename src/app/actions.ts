@@ -18,20 +18,16 @@ const codeSchema = z.object({
 });
 
 export async function analyseCode(
-  prevState: AnalysisState,
-  formData: FormData
-): Promise<AnalysisState> {
+  code: string,
+  language: string,
+): Promise<AnalyzeCodeOutput> {
   const validatedFields = codeSchema.safeParse({
-    code: formData.get('code'),
-    language: formData.get('language'),
+    code,
+    language,
   });
 
   if (!validatedFields.success) {
-    return {
-      status: 'error',
-      data: null,
-      error: validatedFields.error.flatten().fieldErrors.code?.[0] || 'Invalid input.',
-    };
+    throw new Error(validatedFields.error.flatten().fieldErrors.code?.[0] || 'Invalid input.');
   }
 
   try {
@@ -39,9 +35,9 @@ export async function analyseCode(
       code: validatedFields.data.code,
       language: validatedFields.data.language,
     });
-    return { status: 'success', data: result, error: null };
+    return result;
   } catch (error) {
     console.error('An error occurred during analysis:', error);
-    return { status: 'error', data: null, error: 'Failed to analyze code. Please try again.' };
+    throw new Error('Failed to analyze code. Please try again.');
   }
 }
