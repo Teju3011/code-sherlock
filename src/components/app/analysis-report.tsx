@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Shield, ShieldCheck, ShieldOff, WandSparkles } from 'lucide-react';
 import VulnerabilityCard from './vulnerability-card';
 import { Button } from '../ui/button';
+import { useMemo } from 'react';
 
 type AnalysisReportProps = {
   state: AnalysisState;
@@ -81,6 +82,37 @@ function ErrorState() {
     )
 }
 
+function SuggestedFixDisplay({ code }: { code: string }) {
+  const formattedCode = useMemo(() => {
+    const lines = code.split('\n');
+    return lines.map((line, index) => {
+      const trimmedLine = line.trim();
+      if (trimmedLine.startsWith('//') || trimmedLine.startsWith('#') || trimmedLine.startsWith('/*') || trimmedLine.endsWith('*/') || trimmedLine.startsWith('*')) {
+        return (
+          <span key={index} className="text-blue-400">
+            {line}
+            <br />
+          </span>
+        );
+      }
+      return (
+        <span key={index}>
+          {line}
+          <br />
+        </span>
+      );
+    });
+  }, [code]);
+
+  return (
+    <div className="bg-card rounded-md border p-4">
+      <pre className="font-code text-sm whitespace-pre-wrap">
+        <code>{formattedCode}</code>
+      </pre>
+    </div>
+  );
+}
+
 export default function AnalysisReport({ state, onApplyFix }: AnalysisReportProps) {
   if (state.status === 'loading') {
     return <LoadingSkeleton />;
@@ -95,7 +127,7 @@ export default function AnalysisReport({ state, onApplyFix }: AnalysisReportProp
   }
   
   if (state.status === 'success' && state.data) {
-    const { vulnerabilities, codeSuggestions } = state.data;
+    const { vulnerabilities, codeSuggestions, codeSuggestionsWithComments } = state.data;
     
     if (vulnerabilities.length === 0) {
         return <NoVulnerabilitiesFound />;
@@ -125,18 +157,18 @@ export default function AnalysisReport({ state, onApplyFix }: AnalysisReportProp
               </ScrollArea>
             </TabsContent>
             <TabsContent value="suggestions" className="flex-grow relative mt-4 flex flex-col gap-4">
-              <div className="flex justify-end">
+              <div className="flex justify-end gap-2">
+                <Button onClick={() => onApplyFix(codeSuggestionsWithComments)} variant="outline">
+                  <WandSparkles className="mr-2 h-4 w-4" />
+                  Apply with Comments
+                </Button>
                 <Button onClick={() => onApplyFix(codeSuggestions)}>
                   <WandSparkles className="mr-2 h-4 w-4" />
                   Apply Fix
                 </Button>
               </div>
               <ScrollArea className="h-full flex-1">
-                <div className="bg-card rounded-md border p-4">
-                  <pre className="font-code text-sm whitespace-pre-wrap">
-                    <code>{codeSuggestions}</code>
-                  </pre>
-                </div>
+                <SuggestedFixDisplay code={codeSuggestionsWithComments} />
               </ScrollArea>
             </TabsContent>
           </Tabs>

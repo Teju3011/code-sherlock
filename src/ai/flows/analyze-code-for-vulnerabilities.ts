@@ -27,7 +27,8 @@ const AnalyzeCodeOutputSchema = z.object({
       })
     )
     .describe('A list of vulnerabilities found in the code.'),
-  codeSuggestions: z.string().describe('Suggested code fixes to address the vulnerabilities.'),
+  codeSuggestionsWithComments: z.string().describe('Suggested code fixes to address the vulnerabilities, including comments explaining the changes. Each comment should start with a specific marker, like // or #, depending on the language.'),
+  codeSuggestions: z.string().describe('Suggested code fixes to address the vulnerabilities, without any comments.'),
 });
 export type AnalyzeCodeOutput = z.infer<typeof AnalyzeCodeOutputSchema>;
 
@@ -43,16 +44,19 @@ const prompt = ai.definePrompt({
   output: {schema: AnalyzeCodeOutputSchema},
   prompt: `You are a security expert specializing in identifying vulnerabilities in code.
 
-Analyze the following code for potential vulnerabilities. Provide a detailed report of any identified vulnerabilities, including their type, description, severity, and the specific line number where the vulnerability is located. Also, generate code suggestions to fix the vulnerabilities.
+Analyze the following code for potential vulnerabilities. Provide a detailed report of any identified vulnerabilities, including their type, description, severity, and the specific line number where the vulnerability is located.
+
+Then, generate two versions of the code with fixes:
+1. 'codeSuggestionsWithComments': The full corrected code with comments added to explain the fixes.
+2. 'codeSuggestions': The full corrected code without any comments.
 
 Language: {{{language}}}
 Code:
-{{{
-code
-}}}
+\`\`\`{{{language}}}
+{{{code}}}
+\`\`\`
 
 Ensure that the vulnerabilities are categorized based on type, description, severity and location (line number).
-Also provide code suggestions on how to fix the identified vulnerabilities.
 `,
 });
 
