@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import {
@@ -14,6 +15,7 @@ import { SUPPORTED_LANGUAGES } from '@/config/languages';
 import { Loader2 } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '../ui/card';
+import { cn } from '@/lib/utils';
 
 type CodeEditorProps = {
   code: string;
@@ -24,6 +26,11 @@ type CodeEditorProps = {
 };
 
 export default function CodeEditor({ code, language, onCodeChange, onLanguageChange, isLoading }: CodeEditorProps) {
+  const lineNumbers = useMemo(() => {
+    const lines = code.split('\n').length;
+    return Array.from({ length: lines }, (_, i) => i + 1).join('\n');
+  }, [code]);
+  
   return (
     <div className="flex h-full flex-col">
       <Card className="flex h-full flex-col border-0 shadow-none rounded-none">
@@ -47,8 +54,11 @@ export default function CodeEditor({ code, language, onCodeChange, onLanguageCha
             </div>
           </div>
         </CardHeader>
-        <CardContent className="flex-grow p-0 relative">
-          <ScrollArea className="h-full">
+        <CardContent className="flex-grow p-0 relative flex">
+          <div className="w-12 text-right pr-4 pt-6 text-muted-foreground select-none font-code text-sm">
+              <pre className='whitespace-pre-wrap'>{lineNumbers}</pre>
+          </div>
+          <ScrollArea className="h-full flex-1">
             <Textarea
               name="code"
               value={code}
