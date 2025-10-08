@@ -131,7 +131,7 @@ export default function AnalysisReport({ state, onApplyFix }: AnalysisReportProp
                   Apply Fix
                 </Button>
               </div>
-              <ScrollArea className="h-full">
+              <ScrollArea className="h-full flex-1">
                 <div className="bg-card rounded-md border p-4">
                   <pre className="font-code text-sm whitespace-pre-wrap">
                     <code>{codeSuggestions}</code>
